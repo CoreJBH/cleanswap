@@ -1,4 +1,4 @@
-/* TransAct v0.7.0 — Lightning bitcoin <-> USDT atomic swap in one file.
+/* TransAct v0.7.1 — Lightning bitcoin <-> USDT atomic swap in one file.
 
    The screen stays out of the way: two amount cards, one plain sentence and
    one big button per step, the way a payment app reads. No symbol names, no
@@ -104,7 +104,8 @@
 
    v0.7.0 is the rename: the app is TransAct. The title, the header, the
    launcher icon, the store listing and the favicon say TransAct, and the
-   icon is the dark tesseract with the emerald and gold swap arrows. What a
+   icon is the emerald and gold swap arrows on a near-black field - v0.7.0
+   drew a dark tesseract wireframe around them, and v0.7.1 dropped it. What a
    person already has on the phone does not move. The package stays
    `com.corejbh.cleanswap`, so this installs over 0.6.13 as an update of the
    same app rather than landing beside it, and the two localStorage keys keep

@@ -6,7 +6,7 @@
      another origin: no script, no style, no frame. The only requests it makes
      are the RPC calls to the endpoints it is configured with (https, or a
      node on this machine) and the optional BTC/USD quote. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YIz2EASs4tZ0i4tOwvqYV9Q//t8+9w94Q1nlSZLrDT0=' 'sha256-cBmHjyw4vcXHLemQTK1ABOLhsUfiAjxbwwrsH8KNc1Y=' 'sha256-FfqlDkiKWa6dJjceSUX+7HGG3vz/rI2ZHLaCdOZ4LR4=' 'sha256-+e3ASIYHrqClk9ruudx7Ng9jHRfENc8w/kSt3lTCNmk=' 'sha256-DjYNPcWHV5d6x35amjJKFjc1lqjnWr9WZq/IU/g9SQY='; style-src 'sha256-wN79ETnkhmajihYoVzAayh15bTpx/VtY8vq38JTGmXw='; img-src data:; connect-src https: http://127.0.0.1:* http://localhost:*; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YIz2EASs4tZ0i4tOwvqYV9Q//t8+9w94Q1nlSZLrDT0=' 'sha256-cBmHjyw4vcXHLemQTK1ABOLhsUfiAjxbwwrsH8KNc1Y=' 'sha256-FfqlDkiKWa6dJjceSUX+7HGG3vz/rI2ZHLaCdOZ4LR4=' 'sha256-+e3ASIYHrqClk9ruudx7Ng9jHRfENc8w/kSt3lTCNmk=' 'sha256-tEtcstp8p1Qp7cRocCRp6UlTqo66eW+LKRQuAUFjIAY='; style-src 'sha256-wN79ETnkhmajihYoVzAayh15bTpx/VtY8vq38JTGmXw='; img-src data:; connect-src https: http://127.0.0.1:* http://localhost:*; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#08100E">
@@ -1180,7 +1180,7 @@ contract CleanSwapHTLC {
 
   global.QR = { lastFn: function () { return build.lastFn; }, encode: encode, svg: svg, formatBits: formatBits, versionBits: versionBits, _codewords: codewords, _dataWords: dataWords, _fitVersion: fitVersion };
 })(typeof window !== 'undefined' ? window : this);</script>
-<script>/* TransAct v0.7.0 — Lightning bitcoin <-> USDT atomic swap in one file.
+<script>/* TransAct v0.7.1 — Lightning bitcoin <-> USDT atomic swap in one file.
 
    The screen stays out of the way: two amount cards, one plain sentence and
    one big button per step, the way a payment app reads. No symbol names, no
@@ -1286,7 +1286,8 @@ contract CleanSwapHTLC {
 
    v0.7.0 is the rename: the app is TransAct. The title, the header, the
    launcher icon, the store listing and the favicon say TransAct, and the
-   icon is the dark tesseract with the emerald and gold swap arrows. What a
+   icon is the emerald and gold swap arrows on a near-black field - v0.7.0
+   drew a dark tesseract wireframe around them, and v0.7.1 dropped it. What a
    person already has on the phone does not move. The package stays
    `com.corejbh.cleanswap`, so this installs over 0.6.13 as an update of the
    same app rather than landing beside it, and the two localStorage keys keep
