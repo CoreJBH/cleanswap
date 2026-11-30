@@ -12,7 +12,7 @@
   <img alt="solc 0.8.26" src="https://img.shields.io/badge/contract-solc%200.8.26-0f9d6e">
   <img alt="tests passing" src="https://img.shields.io/badge/tests-618%20passing-0f9d6e">
   <img alt="arbitrum" src="https://img.shields.io/badge/chain-Arbitrum%20Sepolia%20%2F%20One-0f9d6e">
-  <img alt="android 0.7.0" src="https://img.shields.io/badge/android-0.7.0-0f9d6e">
+  <img alt="android 0.7.1" src="https://img.shields.io/badge/android-0.7.1-0f9d6e">
   <img alt="english only" src="https://img.shields.io/badge/UI-English%20only-0f9d6e">
 </p>
 
@@ -51,9 +51,10 @@ instead of standing beside it. Practice mode needs no escrow, no key and no netw
 line, so a first run can rehearse the whole flow before any real USDT is involved.
 
 **v0.7.0 is the rename: the app is TransAct.** The launcher label, the header in the page, the
-HTML title, the store listing and the favicon all say TransAct, and the icon is the dark tesseract
-with the emerald and gold swap arrows (`transact-icon-1.png`, built into every launcher layer from
-that artwork). Nothing about a swap changes: the package is still `com.corejbh.cleanswap`, a
+HTML title, the store listing and the favicon all say TransAct, and the icon is the emerald and gold
+swap arrows on a near-black field (`transact-icon-2.png` since v0.7.1, built into every launcher
+layer from that artwork; v0.7.0 shipped the same arrows inside a tesseract wireframe). Nothing
+about a swap changes: the package is still `com.corejbh.cleanswap`, a
 `cleanswap:` code is still what the page writes and reads, and the deployed escrow keeps the name
 `CleanSwapHTLC`. The download is renamed with it - v0.7.0 ships `transact-v0.7.0-release.apk`, while
 earlier releases shipped `cleanswap.apk`.
@@ -562,6 +563,26 @@ tree in modules instead of one 4,746-line file.
 
 `versionCode 23`, `versionName 0.7.0`.
 
+`v0.7.1` drops the wireframe: the icon is the two swap arrows alone.
+
+* **The arrows without the tesseract.** The outer wireframe is gone from the launcher
+  (`ic_launcher`, `ic_launcher_round`, the adaptive foreground and its background colour), the
+  header mark, the favicon and the store listing, all built from `transact-icon-2.png` by
+  `tools/make-launcher-icons.py`. The content still sits at **49.5% of the canvas**, so the pair
+  reads the same size as PocketCore and ShadowCore in a launcher, and its furthest pixel sits
+  **27.1 dp** from the centre at most - inside the 66 dp safe circle, so a round mask clips no
+  tip off (the script reads that distance back from every density it writes). The
+  background layer is the artwork's own field colour (`#07090C`), and the foreground keys the field
+  out by how far a pixel rises above that colour rather than by luminance: a field that is not
+  pure black would otherwise survive as a faint veil over the launcher's own background.
+* **What is already on the phone stays.** The package is still `com.corejbh.cleanswap`, so this
+  installs over 0.7.0 as an update of the same app, and the two `localStorage` keys keep their
+  names, so a swap that was running when the update arrived is put back on its screen.
+* **A `cleanswap:` code still opens the terms it names.** The code, the escrow (`CleanSwapHTLC`),
+  the three steps and the cross-checked price are untouched; only the art around them changed.
+
+`versionCode 24`, `versionName 0.7.1`.
+
 ## What it does
 
 * **The same three steps as ever.** `1 Partner's Lightning invoice` (a hold invoice that states its
@@ -802,7 +823,7 @@ test/
                              one https document, mixed content off, release signing fail-closed
   verify-english.py          Hangul must be 0 in every text file, path and commit
   run-all.sh                 everything above with the right env
-android/                     WebView wrapper (com.corejbh.cleanswap, v0.7.0, versionCode 23)
+android/                     WebView wrapper (com.corejbh.cleanswap, v0.7.1, versionCode 24)
 ```
 
 ## Build
@@ -880,7 +901,7 @@ that network's set, and nothing typed for one is read while the other is selecte
 ## Android wrapper
 
 `android/` is a dependency-free `WebView` shell (package `com.corejbh.cleanswap`, `versionName
-0.7.0`, `versionCode 23`). The shell owns the hand-offs the WebView cannot: `lightning:`, `bitcoin:`
+0.7.1`, `versionCode 24`). The shell owns the hand-offs the WebView cannot: `lightning:`, `bitcoin:`
 and `ethereum:` links (the EIP-681 call) become an `ACTION_VIEW` intent, so **Open in wallet**
 and the escrow call open the installed wallet instead of failing with
 `net::ERR_UNKNOWN_URL_SCHEME`; a phone with no such app gets a toast rather than a crash, and the

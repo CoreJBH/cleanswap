@@ -1,0 +1,12 @@
+The icon is the emerald and gold swap arrows on their own.
+
+* The launcher icon, the mark in the header, the favicon and the store
+  listing are the arrow pair without the dark tesseract wireframe that was
+  drawn around it, sized as before so it reads the same next to the other
+  apps from the same maker.
+* The package is still com.corejbh.cleanswap, so this update installs over
+  0.7.0; nothing is left behind and no second app appears beside it.
+* A swap that was running when the update arrived is put back on its screen,
+  and a cleanswap: code from an earlier build still opens its terms.
+* The three steps, the escrow, the cross-checked price and every refusal are
+  the same as 0.7.0.
