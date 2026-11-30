@@ -29,15 +29,15 @@ same 32-byte secret.
 
 | | |
 | --- | --- |
-| Release | [**TransAct v0.7.1** (versionCode 24)](https://github.com/CoreJBH/cleanswap/releases/tag/v0.7.1) - the latest |
-| APK | [`transact-v0.7.1-release.apk`](https://github.com/CoreJBH/cleanswap/releases/download/v0.7.1/transact-v0.7.1-release.apk) - 223,251 bytes |
+| Release | [**TransAct v0.7.1** (versionCode 24)](https://github.com/CoreJBH/transact/releases/tag/v0.7.1) - the latest |
+| APK | [`transact-v0.7.1-release.apk`](https://github.com/CoreJBH/transact/releases/download/v0.7.1/transact-v0.7.1-release.apk) - 223,251 bytes |
 | APK SHA-256 | `7b86ec1617859e90cdc4d7bc35588553a60dd6135799fe60d7de75c73649f925` |
 | Signing certificate SHA-256 | `888a76ed67b3def1ffdf815e5274848bc2f9de9cdf1a8c94b8d8fb29e68d1bc2` |
 | Package | `com.corejbh.cleanswap` - installs over v0.7.0 as an update of the same app |
 | Android | 7.0 (API 24) or newer |
 
 ```bash
-curl -LO https://github.com/CoreJBH/cleanswap/releases/download/v0.7.1/transact-v0.7.1-release.apk
+curl -LO https://github.com/CoreJBH/transact/releases/download/v0.7.1/transact-v0.7.1-release.apk
 sha256sum transact-v0.7.1-release.apk
 # 7b86ec1617859e90cdc4d7bc35588553a60dd6135799fe60d7de75c73649f925
 apksigner verify --print-certs transact-v0.7.1-release.apk
