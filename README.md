@@ -25,6 +25,39 @@ no wallet vendor, no custodian. Three steps - **1 the Lightning invoice, 2 the U
 3 Approve** - and underneath them a Bitcoin-style SHA-256 hashlock that settles both legs with the
 same 32-byte secret.
 
+## Download
+
+| | |
+| --- | --- |
+| Release | [**TransAct v0.7.0** (versionCode 23)](https://github.com/CoreJBH/cleanswap/releases/tag/v0.7.0) - the latest |
+| APK | [`transact-v0.7.0-release.apk`](https://github.com/CoreJBH/cleanswap/releases/download/v0.7.0/transact-v0.7.0-release.apk) - 451,059 bytes |
+| APK SHA-256 | `0e3ad29334dfd349407b80b471cd0a28f186d5f154b1acbe0f2141e1486f606c` |
+| Signing certificate SHA-256 | `888a76ed67b3def1ffdf815e5274848bc2f9de9cdf1a8c94b8d8fb29e68d1bc2` |
+| Package | `com.corejbh.cleanswap` - installs over v0.6.13 as an update of the same app |
+| Android | 7.0 (API 24) or newer |
+
+```bash
+curl -LO https://github.com/CoreJBH/cleanswap/releases/download/v0.7.0/transact-v0.7.0-release.apk
+sha256sum transact-v0.7.0-release.apk
+# 0e3ad29334dfd349407b80b471cd0a28f186d5f154b1acbe0f2141e1486f606c
+apksigner verify --print-certs transact-v0.7.0-release.apk
+# Signer #1 certificate DN: CN=CleanSwap, O=CoreJBH, C=KR
+# Signer #1 certificate SHA-256 digest: 888a76ed67b3def1ffdf815e5274848bc2f9de9cdf1a8c94b8d8fb29e68d1bc2
+```
+
+`SHA256SUMS.txt` beside the APK carries the same hash line. The certificate is the same release
+key v0.6.13 was signed with (v2 scheme), which is what lets this APK update an installed 0.6.13
+instead of standing beside it. Practice mode needs no escrow, no key and no network beyond the price
+line, so a first run can rehearse the whole flow before any real USDT is involved.
+
+**v0.7.0 is the rename: the app is TransAct.** The launcher label, the header in the page, the
+HTML title, the store listing and the favicon all say TransAct, and the icon is the dark tesseract
+with the emerald and gold swap arrows (`transact-icon-1.png`, built into every launcher layer from
+that artwork). Nothing about a swap changes: the package is still `com.corejbh.cleanswap`, a
+`cleanswap:` code is still what the page writes and reads, and the deployed escrow keeps the name
+`CleanSwapHTLC`. The download is renamed with it - v0.7.0 ships `transact-v0.7.0-release.apk`, while
+earlier releases shipped `cleanswap.apk`.
+
 `v0.5.0` is the version that reads the chain. The USDT leg is a real HTLC on **Arbitrum** - the
 `CleanSwapHTLC` contract, default network **Arbitrum Sepolia**, switchable to **Arbitrum One** - and
 the app no longer believes the phone: the escrow is read over public JSON-RPC, and the swap only
