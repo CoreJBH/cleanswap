@@ -1,4 +1,4 @@
-/* CleanSwap v0.6.13 — Lightning bitcoin <-> USDT atomic swap in one file.
+/* TransAct v0.7.0 — Lightning bitcoin <-> USDT atomic swap in one file.
 
    The screen stays out of the way: two amount cards, one plain sentence and
    one big button per step, the way a payment app reads. No symbol names, no
@@ -101,6 +101,17 @@
    is unchanged - the terms, the escrow and the `cleanswap:` code are the same
    bytes - and what the phone sees is a new app beside the old one, not an
    update of it.
+
+   v0.7.0 is the rename: the app is TransAct. The title, the header, the
+   launcher icon, the store listing and the favicon say TransAct, and the
+   icon is the dark tesseract with the emerald and gold swap arrows. What a
+   person already has on the phone does not move. The package stays
+   `com.corejbh.cleanswap`, so this installs over 0.6.13 as an update of the
+   same app rather than landing beside it, and the two localStorage keys keep
+   their names, so a swap that was running when the update arrived is still
+   put back on its screen. The deployed escrow keeps the name it was
+   deployed under, and a `cleanswap:` code is still what this page writes and
+   reads: it is the format two phones agree on, not a label.
 
    The source is one script built out of src/modules/, one file per
    responsibility (core, storage, chain, wallet, crypto, swap, gate, render,

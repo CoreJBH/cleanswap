@@ -24,7 +24,7 @@ G = (0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798,
 PAYMENT_HASH = bytes.fromhex('11' * 32)
 TIMESTAMP = 1735689600           # 2025-01-01T00:00:00Z
 AMOUNT_HRP = '500u'              # 0.0005 BTC = 50,000 sats
-DESCRIPTION = 'CleanSwap hold invoice'
+DESCRIPTION = 'TransAct hold invoice'
 EXPIRY = 3600
 
 
@@ -166,7 +166,7 @@ def tlv(type_no, value):
 
 
 NODE_ID = b'\x02' + hashlib.sha256(b'cleanswap-node').digest()
-OFFER_DESC = 'CleanSwap - BTC for USDT'
+OFFER_DESC = 'TransAct - BTC for USDT'
 OFFER_EXPIRY = 1798761600        # 2027-01-01T00:00:00Z
 
 

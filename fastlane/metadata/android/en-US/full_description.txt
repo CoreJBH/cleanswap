@@ -1,4 +1,4 @@
-CleanSwap swaps bitcoin for USDT, or USDT for bitcoin, without a custodian, an account or a server of its own. Both legs are locked before either side moves: a Bitcoin-style SHA-256 hashlock ties the Lightning payment and the USDT on Arbitrum, and the same 32-byte secret settles both.
+TransAct swaps bitcoin for USDT, or USDT for bitcoin, without a custodian, an account or a server of its own. Both legs are locked before either side moves: a Bitcoin-style SHA-256 hashlock ties the Lightning payment and the USDT on Arbitrum, and the same 32-byte secret settles both.
 
 Three steps, the same in both modes:
 
@@ -20,6 +20,6 @@ On chain: the USDT leg runs on Arbitrum (Sepolia for rehearsal, One for real swa
 
 No fees and no custodian: a swap pays only the network fees of its own two legs. No accounts, no analytics, no crash reporting, no advertising, no trackers, no Google Play Services and no third-party SDKs. The app reads a BTC/USD quote from mempool.space and Coinbase and believes a number only when the two agree within 2%, reads the escrow through the Arbitrum endpoints you configure, and sends nothing else anywhere. The Lightning invoice is never uploaded: it is opened in a wallet or copied.
 
-CleanSwap is free software under the MIT license. Every string, test and comment in the source is English, and the app interface is English too.
+TransAct is free software under the MIT license. Every string, test and comment in the source is English, and the app interface is English too.
 
-Blockchain transactions are irreversible. CleanSwap helps you check the terms, lock both sides and read the result from the chain; it cannot undo a payment, and an escrow is only as good as the terms both sides agreed to.
+Blockchain transactions are irreversible. TransAct helps you check the terms, lock both sides and read the result from the chain; it cannot undo a payment, and an escrow is only as good as the terms both sides agreed to.

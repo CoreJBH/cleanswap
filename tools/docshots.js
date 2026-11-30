@@ -1,5 +1,5 @@
 /* Regenerate docs/preview.png, docs/wallet.png and docs/paying.png from the
-   built app.
+   built app, and the three store screenshots fastlane hands to a listing.
 
    The paying screen needs an escrow that answers, so this starts a throwaway
    JSON-RPC endpoint on 127.0.0.1, points Setup at it, writes the lock record
@@ -13,6 +13,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_PKG || 'playwright');
 const APP = path.resolve(__dirname, '..', 'build', 'cleanswap.test.html');
 const DOCS = path.resolve(__dirname, '..', 'docs');
 const SHOTS = path.resolve(__dirname, '..', 'shots');
+const STORE = path.resolve(__dirname, '..', 'fastlane', 'metadata', 'android', 'en-US', 'images', 'phoneScreenshots');
 
 const NEWCONTRACT = '0x9d1f4c7a2b8e6035f4a7c1d9028be35f7a6c4d18';
 const NEWTOKEN = '0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9';
@@ -32,6 +33,9 @@ function answer(j) {
     case 'eth_getCode': return '0x6080604052';
     case 'eth_call': {
       const data = String((p[0] && p[0].data) || '').toLowerCase();
+      if (data.startsWith('0x313ce567')) return '0x' + hexWord(6);          /* decimals() */
+      if (data.startsWith('0x70a08231')) return '0x' + hexWord(32500000);   /* balanceOf */
+      if (data.startsWith('0xdd62ed3e')) return '0x' + hexWord(0);          /* allowance */
       if (data.startsWith('0xeb84e7f2')) {
         const rec = RECORDS['0x' + data.slice(10, 74)];
         return rec ? recordHex(rec) : '0x' + '0'.repeat(64 * 8);
@@ -74,6 +78,7 @@ const server = http.createServer((req, res) => {
   await one.p.click('[data-act="sampleAddr"]');
   await one.p.waitForTimeout(300);
   await one.p.screenshot({ path: path.join(DOCS, 'preview.png'), fullPage: false });
+  await one.p.screenshot({ path: path.join(STORE, '01-ready.png'), fullPage: false });
   await one.c.close();
 
   // 2. wallet mode: the three steps and the chain line, no escrow yet
@@ -120,6 +125,15 @@ const server = http.createServer((req, res) => {
   await two.p.waitForFunction(() => document.body.dataset.phase === 'paying', null, { timeout: 8000 });
   await two.p.waitForTimeout(2800);          /* let the toast fade before the shot */
   await two.p.screenshot({ path: path.join(DOCS, 'paying.png'), fullPage: false });
+  await two.p.screenshot({ path: path.join(STORE, '02-waiting-for-payment.png'), fullPage: false });
+
+  /* 3b. the same swap, claimed: the escrow answers "claimed" and Check chain
+     closes the screen, so the store's third picture is a finished swap. */
+  RECORDS[shotTerms.id.toLowerCase()].claimed = true;
+  await two.p.click('#payCheck');
+  await two.p.waitForFunction(() => document.body.dataset.phase === 'settled', null, { timeout: 12000 });
+  await two.p.waitForTimeout(2800);          /* let the toast fade before the shot */
+  await two.p.screenshot({ path: path.join(STORE, '03-swap-complete.png'), fullPage: false });
   await two.c.close();
 
   // 4. the code QR, for whoever wants to see it
@@ -135,5 +149,5 @@ const server = http.createServer((req, res) => {
 
   await b.close();
   server.close();
-  console.log('docs images written');
+  console.log('docs and store images written');
 })().catch((e) => { console.error(e); process.exit(2); });

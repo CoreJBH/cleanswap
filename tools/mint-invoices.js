@@ -20,7 +20,7 @@ const CASES = [
   { label: '50k sats', sats: 50000, paymentHash: '0x' + '5c'.repeat(32), timestamp: 1767225600, expiry: 3600 },
   { label: '250k sats', sats: 250000, paymentHash: '0x' + '0f'.repeat(32), timestamp: 1767225600, expiry: 1800 },
   { label: '1 sat', sats: 1, paymentHash: '0x' + 'ff'.repeat(32), timestamp: 1767225600, expiry: 600 },
-  { label: 'described', sats: 50000, paymentHash: '0x' + '3b'.repeat(32), timestamp: 1767225600, expiry: 3600, description: 'CleanSwap' }
+  { label: 'described', sats: 50000, paymentHash: '0x' + '3b'.repeat(32), timestamp: 1767225600, expiry: 3600, description: 'TransAct' }
 ];
 
 (async () => {

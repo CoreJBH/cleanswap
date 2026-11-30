@@ -634,7 +634,7 @@
     function u64(n) { var out = []; for (var k = 7; k >= 0; k--) out.push(Number((BigInt(n) >> BigInt(8 * k)) & 255n)); return out; }
     var tlvs = [].concat(
       tlv(8, u64(msat)),
-      tlv(10, Array.prototype.slice.call(utf8(o.description || 'CleanSwap swap offer'))),
+      tlv(10, Array.prototype.slice.call(utf8(o.description || 'TransAct swap offer'))),
       tlv(14, u64((o.timestamp || nowSec()) + (o.expiry == null ? T2_SPAN : o.expiry))),
       tlv(22, Array.prototype.slice.call(fromHex(o.nodeId || '02d40d722b8fa32f8c588757c481462b27dadfece667ea0c662daa0e6d8a8b595e'))),
       tlv(80, Array.prototype.slice.call(hash)),

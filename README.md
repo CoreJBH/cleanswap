@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/icon.png" width="118" alt="CleanSwap">
+  <img src="docs/icon.png" width="118" alt="TransAct">
 </p>
 
-<h1 align="center">CleanSwap</h1>
+<h1 align="center">TransAct</h1>
 
 <p align="center"><b>Swap bitcoin for USDT — or USDT for bitcoin — with both sides locked before anything moves.</b></p>
 
@@ -12,15 +12,15 @@
   <img alt="solc 0.8.26" src="https://img.shields.io/badge/contract-solc%200.8.26-0f9d6e">
   <img alt="tests passing" src="https://img.shields.io/badge/tests-618%20passing-0f9d6e">
   <img alt="arbitrum" src="https://img.shields.io/badge/chain-Arbitrum%20Sepolia%20%2F%20One-0f9d6e">
-  <img alt="android 0.6.13" src="https://img.shields.io/badge/android-0.6.13-0f9d6e">
+  <img alt="android 0.7.0" src="https://img.shields.io/badge/android-0.7.0-0f9d6e">
   <img alt="english only" src="https://img.shields.io/badge/UI-English%20only-0f9d6e">
 </p>
 
 <p align="center">
-  <img src="docs/preview.png" alt="CleanSwap on a phone: ready, both sides locked, completed" width="100%">
+  <img src="docs/preview.png" alt="TransAct on a phone: ready, both sides locked, completed" width="100%">
 </p>
 
-CleanSwap is a non-custodial **Lightning bitcoin <-> USDT atomic swap**: one HTML file, no framework,
+TransAct is a non-custodial **Lightning bitcoin <-> USDT atomic swap**: one HTML file, no framework,
 no wallet vendor, no custodian. Three steps - **1 the Lightning invoice, 2 the USDT address,
 3 Approve** - and underneath them a Bitcoin-style SHA-256 hashlock that settles both legs with the
 same 32-byte secret.
@@ -507,6 +507,28 @@ tree in modules instead of one 4,746-line file.
 
 `versionCode 22`, `versionName 0.6.13`.
 
+`v0.7.0` is the rename: the app is **TransAct**.
+
+* **The name on everything a person sees.** `app_name`, the header in the page, the HTML title,
+  `application-name` and `apple-mobile-web-app-title`, the fastlane title and description, the
+  README and the favicon all say TransAct. Nothing on the screen says `corejbh` either, and the UI
+  is still English only with USD amounts.
+* **The icon is the dark tesseract with the emerald and gold swap arrows**, in the launcher
+  (`ic_launcher`, `ic_launcher_round` and the adaptive foreground plus its background colour) and
+  in the app header. Its content sits at **49.5% of the canvas** in every layer, the same
+  proportion PocketCore and ShadowCore v1.0.1 use, so it reads the same size as those two in a
+  launcher, an Obtainium list and a round mask, and the outer cube is not clipped by the mask. The
+  adaptive background is the artwork's own field colour (`#030408`), read from its pixels.
+* **What is already on the phone stays.** The package is still `com.corejbh.cleanswap`, so this
+  installs over 0.6.13 as an update of the same app - sign-in-free, data-preserving - rather than
+  appearing beside it, and the two `localStorage` keys keep their names, so a swap that was
+  running when the update arrived is put back on its screen.
+* **A `cleanswap:` code is still what the page writes and reads.** It is the format two phones
+  agree on, not a label: a code made by a build before the rename still opens these terms, and the
+  escrow keeps the name it was deployed under (`CleanSwapHTLC`).
+
+`versionCode 23`, `versionName 0.7.0`.
+
 ## What it does
 
 * **The same three steps as ever.** `1 Partner's Lightning invoice` (a hold invoice that states its
@@ -580,7 +602,7 @@ fields for a support question.
 ## Wallet mode - the real escrow
 
 <p align="center">
-  <img src="docs/wallet.png" width="360" alt="CleanSwap wallet mode: invoice, address, approve">
+  <img src="docs/wallet.png" width="360" alt="TransAct wallet mode: invoice, address, approve">
 </p>
 
 A swap in Wallet mode runs on the chain, and every step that touches USDT has the contract behind it:
@@ -603,7 +625,7 @@ A swap in Wallet mode runs on the chain, and every step that touches USDT has th
    back.
 
 <p align="center">
-  <img src="docs/paying.png" width="360" alt="CleanSwap in Wallet mode: waiting for the payment, escrow state underneath">
+  <img src="docs/paying.png" width="360" alt="TransAct in Wallet mode: waiting for the payment, escrow state underneath">
 </p>
 
 Completed swaps land as one-line entries under **Recent**, and the receipt names the chain it
@@ -747,7 +769,7 @@ test/
                              one https document, mixed content off, release signing fail-closed
   verify-english.py          Hangul must be 0 in every text file, path and commit
   run-all.sh                 everything above with the right env
-android/                     WebView wrapper (com.corejbh.cleanswap, v0.6.13, versionCode 22)
+android/                     WebView wrapper (com.corejbh.cleanswap, v0.7.0, versionCode 23)
 ```
 
 ## Build
@@ -825,7 +847,7 @@ that network's set, and nothing typed for one is read while the other is selecte
 ## Android wrapper
 
 `android/` is a dependency-free `WebView` shell (package `com.corejbh.cleanswap`, `versionName
-0.6.13`, `versionCode 22`). The shell owns the hand-offs the WebView cannot: `lightning:`, `bitcoin:`
+0.7.0`, `versionCode 23`). The shell owns the hand-offs the WebView cannot: `lightning:`, `bitcoin:`
 and `ethereum:` links (the EIP-681 call) become an `ACTION_VIEW` intent, so **Open in wallet**
 and the escrow call open the installed wallet instead of failing with
 `net::ERR_UNKNOWN_URL_SCHEME`; a phone with no such app gets a toast rather than a crash, and the
@@ -836,7 +858,7 @@ served to the WebView from the app's own virtual origin (`https://appassets.andr
 answered by the shell from `assets/index.html`), not from `file://`, so file access and universal
 file access are both off while the chain reads and the quote work as ordinary CORS requests, and
 `data:`/`blob:` documents are not treated as the app's own page. Safe Browsing stays on. `cleanswap:`
-intents are quoted with `JSONObject.quote`, and a code handed over by another app opens CleanSwap on
+intents are quoted with `JSONObject.quote`, and a code handed over by another app opens TransAct on
 it. A release build is minified and shrunk by R8 with `proguard-rules.pro` keeping the shell's entry
 points.
 
@@ -928,4 +950,4 @@ nothing.
 
 ## License
 
-MIT for the code in this repository. The CleanSwap name and icon belong to the project owner.
+MIT for the code in this repository. The TransAct name and icon belong to the project owner.

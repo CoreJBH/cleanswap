@@ -1,0 +1,11 @@
+TransAct is the new name for this app. Nothing about a swap changes.
+
+* The launcher name, the header, the title, the store listing and the icon
+  say TransAct; the icon is the dark tesseract with the emerald and gold swap
+  arrows, sized like the icons of the other apps from the same maker.
+* The package is still com.corejbh.cleanswap, so this update installs over
+  0.6.13; nothing is left behind and no second app appears beside it.
+* A swap that was running when the update arrived is put back on its screen,
+  and a cleanswap: code from an earlier build still opens its terms.
+* The three steps, the escrow, the cross-checked price and every refusal are
+  the same as 0.6.13.

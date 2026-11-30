@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run CleanSwapHTLC.sol on a real EVM.
+"""Run the TransAct escrow (CleanSwapHTLC.sol) on a real EVM.
 
 Uses py-evm through eth-tester (no node, no network) to deploy TestUSDT and
 CleanSwapHTLC and exercise the actual bytecode: lock, claim with the right

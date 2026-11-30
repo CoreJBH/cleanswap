@@ -429,7 +429,7 @@ function tronFrom(hex20) {
   const sum = crypto.createHash('sha256').update(crypto.createHash('sha256').update(payload).digest()).digest().subarray(0, 4);
   return base58Encode(Buffer.concat([payload, sum]));
 }
-const BOLT12_DESC = 'CleanSwap - BTC for USDT';
+const BOLT12_DESC = 'TransAct - BTC for USDT';
 
 const view = (pg) => pg.evaluate(() => {
   const t = (id) => document.getElementById(id);

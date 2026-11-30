@@ -12,7 +12,7 @@ A swap on a phone today is three hand-offs:
 
 1. **The USDT leg.** When the page is opened inside a wallet's browser
    (`window.ethereum`), `Approve` asks that wallet to sign. Opened anywhere else
-   - a browser tab, the installed CleanSwap APK - the same tap has to be carried
+   - a browser tab, the installed TransAct APK - the same tap has to be carried
    out by hand: copy the `approve` and `lock` calldata (or tap an `ethereum:`
    EIP-681 link), then paste the transaction hash back so the page can read the
    receipt and learn which address funded the escrow.
@@ -46,7 +46,7 @@ session only carries the bytes to a wallet that signs them.
   a vendored file is the one place a dependency could arrive unreviewed.
 * **Project id.** The relay (`wss://relay.walletconnect.com`) authenticates a
   project id. That id is not a secret, but it is not the app's to borrow either:
-  the milestone starts with a project registered for CleanSwap, and the build
+  the milestone starts with a project registered for TransAct, and the build
   refuses to emit a page with a placeholder id. A self-hosted relay stays
   possible on the same protocol.
 * **Pairing.** `sign-client.pair(uri)` with a `wc:...@2?relay-protocol=irn&symKey=...`

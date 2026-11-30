@@ -39,7 +39,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:usesCleartextTraffic="false"
-        android:theme="@style/Theme.CleanSwap">
+        android:theme="@style/Theme.TransAct">
 
         <activity
             android:name=".MainActivity"
@@ -47,7 +47,7 @@
             android:exported="true"
             android:launchMode="singleTask"
             android:screenOrientation="user"
-            android:theme="@style/Theme.CleanSwap">
+            android:theme="@style/Theme.TransAct">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
